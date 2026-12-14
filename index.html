@@ -25,6 +25,9 @@ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-
 .invite-actions form{align-items:end}
 #invite-feedback{color:var(--highlight);font-size:.88rem;margin:0}
 #invite-feedback:empty{display:none}
+header .gas-entry{display:inline-block;margin-top:10px;padding:8px 18px;border:1px solid rgba(214,229,240,.5);color:var(--ink);font-weight:300;letter-spacing:.12em;text-decoration:none}
+header .gas-entry:hover{background:var(--ink);color:var(--paper)}
+header .gas-entry:focus-visible{outline:2px solid var(--highlight);outline-offset:2px}
 header .intro p{color:var(--soft);margin:8px 0 10px}
 header .label{font-weight:300;font-size:.78rem;line-height:1.2;letter-spacing:.3rem;color:var(--highlight)}
 h1{font-size:clamp(2.6rem,8vw,5.4rem);font-weight:200;letter-spacing:.38em;line-height:1.15;margin:6px 0}
@@ -95,7 +98,7 @@ header .invite{justify-content:center}
 </head>
 <body>
 <main>
-<header><div class="intro"><p class="label">G13 FAN CLUB</p><h1>本命放映室</h1><p>曬出你最愛的團體、本命和入坑推薦。</p></div>
+<header><div class="intro"><p class="label">G13 FAN CLUB</p><h1>本命放映室</h1><p>曬出你最愛的團體、本命和入坑推薦。</p><a class="gas-entry" href="https://script.google.com/macros/s/AKfycbx0l2S0T9lwwTJfbe7X29AiUoihhvqra1uHVG3TLZCJJWlW9-Kj1u4ZyT8PauOUxUCoJw/exec">進入課堂版（GAS）</a></div>
 <figure id="room-qr-panel" hidden>
 <canvas id="room-qr" role="img" aria-label="目前房間的 QR Code"></canvas>
 <figcaption>掃描加入房間</figcaption>
