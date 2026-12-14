@@ -85,7 +85,7 @@ header .invite{justify-content:center}
 .invite button:hover{background:var(--ink);color:var(--paper)}
 .invite input:focus{border-color:var(--highlight)}
 .invite .bar input{width:120px}
-#room-qr-panel canvas{border-radius:0;background:transparent}
+#room-qr-panel canvas{border-radius:12px;background:#ffffff}
 .joinbar{display:flex;align-items:stretch;border:1px solid rgba(214,229,240,.45);margin:0;max-width:640px}
 .joinbar form{display:flex;flex:1;min-width:0;margin:0}
 .invite .joinbar input,.invite .joinbar button{border:0;height:44px}
@@ -196,8 +196,9 @@ function renderRoomQr() {
   const quietZone = 4;
   const pixel = 4;
   canvas.width = canvas.height = (size + quietZone * 2) * pixel;
-  context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = '#ffffff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = '#1b3866';
   for (let row = 0; row < size; row++) {
     for (let column = 0; column < size; column++) {
       if (qr.isDark(row, column)) {
