@@ -25,6 +25,9 @@ button.secondary{color:var(--ink);background:transparent;border-color:#6583c2}
 button:disabled{opacity:.6;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--highlight);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+#room-qr-panel{margin:12px 0 0}
+#room-qr-panel canvas{display:block;max-width:100%;height:auto;border-radius:8px;image-rendering:pixelated}
+#room-qr-panel figcaption{color:var(--soft);font-size:.88rem;margin-top:7px}
 .bar input{width:100px;text-transform:uppercase}
 .board-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
 #status,#feedback{color:var(--highlight);font-size:.88rem}
@@ -55,6 +58,10 @@ article button{color:var(--highlight);background:#233e83}
 <section class="panel"><h2>揪朋友一起來</h2>
 <form id="join" class="bar"><label>房間代碼<input id="code" maxlength="6" pattern="[A-Za-z0-9]{6}" required></label><button class="secondary">加入</button></form>
 <div class="bar"><button type="button" class="secondary" id="create">開新房間</button><button type="button" class="secondary" id="share">複製房間連結</button></div>
+<figure id="room-qr-panel" hidden>
+<canvas id="room-qr" role="img" aria-label="目前房間的 QR Code"></canvas>
+<figcaption>用手機相機掃描，直接進入這個房間。</figcaption>
+</figure>
 </section>
 </div>
 <section><div class="board-head"><h2 id="room">本命牆</h2><span id="status" role="status">連線中</span></div>
@@ -63,6 +70,7 @@ article button{color:var(--highlight);background:#233e83}
 </section>
 </div>
 </main>
+<script src="./vendor/qrcode.js"></script>
 <script type="module">
 const api = 'https://consensus-board-yzu.flutteringparrot6.chatgpt.site/api/fans/';
 const get = id => document.getElementById(id);
@@ -119,6 +127,32 @@ async function refresh(current) {
   }
   if (current === generation) timer = setTimeout(() => refresh(current), 1500);
 }
+function renderRoomQr() {
+  if (typeof window.qrcode !== 'function') return;
+  const canvas = get('room-qr');
+  const context = canvas.getContext('2d');
+  if (!context) return;
+  const qr = window.qrcode(0, 'M');
+  qr.addData(location.href);
+  qr.make();
+  const size = qr.getModuleCount();
+  const quietZone = 4;
+  const pixel = 4;
+  canvas.width = canvas.height = (size + quietZone * 2) * pixel;
+  context.fillStyle = '#ffffff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.fillStyle = '#111111';
+  for (let row = 0; row < size; row++) {
+    for (let column = 0; column < size; column++) {
+      if (qr.isDark(row, column)) {
+        context.fillRect((column + quietZone) * pixel, (row + quietZone) * pixel, pixel, pixel);
+      }
+    }
+  }
+  canvas.setAttribute('aria-label', '掃描加入房間 ' + room);
+  get('room-qr-panel').hidden = false;
+}
+
 function enter(value) {
   const code = value.trim().toUpperCase();
   if (!/^[A-Z0-9]{6}$/.test(code)) return;
@@ -129,6 +163,7 @@ function enter(value) {
   get('room').textContent = room === 'FAN013' ? '公開本命牆' : '房間 ' + room;
   get('status').textContent = '連線中';
   history.replaceState(null,'','?room=' + room);
+  renderRoomQr();
   render();
   refresh(++generation);
 }
