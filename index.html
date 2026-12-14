@@ -4,70 +4,112 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>本命放映室</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@200;300;400;500&display=swap">
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:dark;--paper:#091538;--card:#142958;--edge:#304b89;--ink:#f5f8ff;--soft:#c1d1f3;--royal:#4169e1;--highlight:#a9c6ff}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+html{background:var(--paper)}
+::placeholder{color:rgba(214,229,240,.6)}
+:root{color-scheme:dark;--asagi:#b9d0dc;--hanada:#4577b2;--ai:#b9d0dc;--tetsu:#356299;--noshime:#274b83;--paper:#356299;--card:rgba(255,255,255,.06);--edge:rgba(214,229,240,.45);--ink:#f3f8fb;--soft:#cfdeea;--royal:#4577b2;--highlight:#b9d0dc}
+body{margin:0;min-height:100vh;background:radial-gradient(38% 30% at 60% 45%,rgba(185,208,220,.45),transparent 70%),radial-gradient(30% 26% at 66% 90%,rgba(120,170,230,.45),transparent 70%),radial-gradient(40% 30% at 15% 30%,rgba(185,208,220,.25),transparent 70%),linear-gradient(180deg,#4577b2 0%,#356299 45%,#274b83 100%);color:var(--ink);font:200 16px/1.75 "Pretendard Variable",Pretendard,"Noto Sans TC",-apple-system,sans-serif;letter-spacing:.06em;-webkit-font-smoothing:antialiased}
 main{max-width:1120px;padding:0 24px 72px;margin:auto}
-header{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--edge);margin-bottom:30px}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:center;padding:22px 0;border-bottom:1px solid var(--edge);margin-bottom:30px}
 .invite{margin:0;padding:16px}
 .invite h2{margin:0 0 10px}
-.invite-body{display:flex;gap:12px;align-items:flex-start}
+.invite-body{display:flex;gap:24px;align-items:flex-start;justify-content:space-between}
 .invite-actions{min-width:0;flex:1}
 .invite-actions .bar{margin-bottom:8px}
 .invite-actions label{margin-bottom:0}
 .invite-actions form{align-items:end}
 #invite-feedback{color:var(--highlight);font-size:.88rem;margin:0}
 #invite-feedback:empty{display:none}
-header .intro p{color:var(--soft);margin:12px 0}
-header .label{font:700 .8rem/1.2 ui-monospace,monospace;letter-spacing:.24rem;color:var(--highlight)}
-h1{font-size:clamp(2.8rem,9vw,6rem);letter-spacing:-.065em;line-height:1.08;margin:6px 0}
-h2{margin:0 0 16px;line-height:1.2;font-size:1.4rem}
-.layout{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:24px}
+header .intro p{color:var(--soft);margin:8px 0 10px}
+header .label{font-weight:300;font-size:.78rem;line-height:1.2;letter-spacing:.3rem;color:var(--highlight)}
+h1{font-size:clamp(2.6rem,8vw,5.4rem);font-weight:200;letter-spacing:.38em;line-height:1.15;margin:6px 0}
+h2{margin:0 0 16px;line-height:1.3;font-size:1.3rem;font-weight:300;letter-spacing:.1em}
+.layout{display:grid;grid-template-columns:minmax(170px,1fr) minmax(300px,420px) minmax(220px,1.3fr);gap:32px;align-items:start}
+.layout>.board-search{order:1}
+.layout>div{order:2}
+.layout>section{order:3}
+.board-head{border-bottom:1px solid rgba(214,229,240,.3);padding-bottom:12px;margin-bottom:16px}
+.board-title{display:flex;align-items:baseline;gap:12px}
+.board-title h2{margin:0}
+.board-search{position:sticky;top:24px}
+.board-search h2{padding-bottom:12px;border-bottom:1px solid rgba(214,229,240,.3);margin-bottom:16px}
+.board-search label{margin:0;font-size:.85rem}
+.board-search input{border-radius:0;background:rgba(255,255,255,.06);border:1px solid rgba(214,229,240,.4)}
 .panel{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:22px;margin-bottom:16px}
-label{display:grid;gap:4px;font-weight:650;font-size:.92rem;margin:0 0 12px}
+label{display:grid;gap:6px;font-weight:300;letter-spacing:.1em;font-size:.92rem;margin:0 0 12px}
 input,textarea,button{font:inherit}
-input,textarea{width:100%;padding:9px 12px;color:var(--ink);background:#0d1e48;border:1px solid #5472ad;border-radius:8px}
+input,textarea{width:100%;padding:9px 12px;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--edge);border-radius:8px}
 textarea{min-height:80px;resize:vertical}
-button{border:1px solid transparent;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--royal);color:#ffffff;font-weight:750}
-button.secondary{color:var(--ink);background:transparent;border-color:#6583c2}
+button{border:1px solid transparent;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--royal);color:var(--ink);font-weight:300}
+button.secondary{color:var(--ink);background:transparent;border-color:var(--ai)}
 button:disabled{opacity:.6;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--highlight);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
-#room-qr-panel{margin:0;flex:0 0 min(38%, 132px)}
+#room-qr-panel{margin:0;width:160px;text-align:center;position:absolute;top:8px;right:0;padding:0}
+#room-qr-panel[hidden]{display:none}
+header{position:relative}
+header .intro{grid-column:1/-1;text-align:center}
+header .intro h1{margin-inline:auto;padding-left:0}
+header .invite{grid-column:1/-1}
 #room-qr-panel canvas{display:block;max-width:100%;height:auto;border-radius:8px;image-rendering:pixelated}
-#room-qr-panel figcaption{color:var(--soft);font-size:.8rem;line-height:1.35;margin-top:6px}
+#room-qr-panel figcaption{color:var(--soft);font-size:.7rem;line-height:1.35;margin-top:5px;letter-spacing:.04em}
 .bar input{width:100px;text-transform:uppercase}
-.board-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.board-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
 #status,#feedback{color:var(--highlight);font-size:.88rem}
 #feedback{min-height:1.4em;margin:9px 0 0}
-article{background:var(--card);border:1px solid var(--edge);border-left:4px solid #658cff;border-radius:12px;padding:17px 20px;margin-bottom:10px;overflow-wrap:anywhere}
+article{background:var(--card);border:1px solid var(--edge);border-left:3px solid var(--ai);border-radius:12px;padding:17px 20px;margin-bottom:10px;overflow-wrap:anywhere}
 article h3,article p{margin:0 0 8px}
-article h3{font-size:1.35rem}
+article h3{font-size:1.25rem;font-weight:300;letter-spacing:.08em}
 article small,.empty{color:var(--soft)}
 article footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
-article button{color:var(--highlight);background:#233e83}
-@media(max-width:700px){main{padding-inline:16px}header{grid-template-columns:1fr;gap:14px;padding:10px 0 18px;margin-bottom:18px}.layout{grid-template-columns:1fr;gap:8px}}
+article button{color:var(--ink);background:var(--hanada)}
+.post-panel{position:relative;border-radius:0;background:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.04) 100%),rgba(36,70,126,.26);border:0;backdrop-filter:blur(28px) saturate(118%) brightness(.96);-webkit-backdrop-filter:blur(28px) saturate(118%) brightness(.96);box-shadow:inset 0 0 40px rgba(255,255,255,.08),0 0 60px 10px rgba(36,70,126,.22);padding:26px 24px}
+.post-panel h2{font-weight:200;letter-spacing:.14em;padding-bottom:12px;border-bottom:1px solid rgba(214,229,240,.25)}
+.post-panel input,.post-panel textarea{border-radius:0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);font-weight:200}
+.post-panel input:focus,.post-panel textarea:focus{border-color:var(--highlight)}
+.post-panel button{border-radius:0;width:100%;background:transparent;border:1px solid var(--ink);color:var(--ink);font-weight:200;letter-spacing:.3em;padding:11px 14px}
+.post-panel button:hover{background:var(--ink);color:var(--paper)}
+.invite{border-radius:0;background:transparent;border:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.invite h2#invite-heading{margin:0;white-space:nowrap}
+.invite .invite-body{flex:0 1 640px;min-width:0}
+header .invite{justify-content:center}
+.invite input,.invite button{border-radius:0;height:42px;background:transparent;border:1px solid rgba(214,229,240,.45);color:var(--ink);font-weight:200;letter-spacing:.12em;padding:0 16px}
+.invite button:hover{background:var(--ink);color:var(--paper)}
+.invite input:focus{border-color:var(--highlight)}
+.invite .bar input{width:120px}
+#room-qr-panel canvas{border-radius:0;background:transparent}
+.joinbar{display:flex;align-items:stretch;border:1px solid rgba(214,229,240,.45);margin:0;max-width:640px}
+.joinbar form{display:flex;flex:1;min-width:0;margin:0}
+.invite .joinbar input,.invite .joinbar button{border:0;height:44px}
+.invite .joinbar input{flex:1;min-width:0;width:auto;text-transform:uppercase}
+.invite .joinbar button{border-left:1px solid rgba(214,229,240,.45);white-space:nowrap}
+@media(max-width:980px) and (min-width:701px){.layout{grid-template-columns:minmax(280px,380px) minmax(0,1fr)}.layout>.board-search{grid-column:1/-1;position:static}}
+@media(max-width:700px){main{padding-inline:16px}header{grid-template-columns:1fr;gap:14px;padding:10px 0 18px;margin-bottom:18px}.layout{grid-template-columns:1fr;gap:20px}.layout>div{order:1}.layout>.board-search{order:2;position:static}.layout>section{order:3}#room-qr-panel{position:static;margin:0 auto}}
 @media(max-width:370px){.invite{padding:12px}.invite-body{gap:8px}.invite-actions button{padding-inline:8px}.invite-actions .bar input{width:86px}}
 </style>
 </head>
 <body>
 <main>
 <header><div class="intro"><p class="label">G13 FAN CLUB</p><h1>本命放映室</h1><p>曬出你最愛的團體、本命和入坑推薦。</p></div>
-<section class="panel invite" aria-labelledby="invite-heading"><h2 id="invite-heading">揪朋友一起來</h2>
-<div class="invite-body"><div class="invite-actions"><form id="join" class="bar"><label>房間代碼<input id="code" maxlength="6" pattern="[A-Za-z0-9]{6}" required></label><button class="secondary">加入</button></form>
-<div class="bar"><button type="button" class="secondary" id="create">開新房間</button><button type="button" class="secondary" id="share">複製房間連結</button></div>
-<p id="invite-feedback" role="status"></p></div>
 <figure id="room-qr-panel" hidden>
 <canvas id="room-qr" role="img" aria-label="目前房間的 QR Code"></canvas>
-<figcaption>用手機相機掃描，直接進入這個房間。</figcaption>
+<figcaption>掃描加入房間</figcaption>
 </figure>
+<section class="panel invite" aria-labelledby="invite-heading"><h2 id="invite-heading">揪朋友一起來</h2>
+<div class="invite-body"><div class="invite-actions"><div class="joinbar"><form id="join"><input id="code" maxlength="6" pattern="[A-Za-z0-9]{6}" required placeholder="房間代碼" aria-label="房間代碼"><button class="secondary">加入</button></form><button type="button" class="secondary" id="share">複製房間連結</button><button type="button" class="secondary" id="create">開新房間</button></div>
+<p id="invite-feedback" role="status"></p></div>
 </div>
 </section>
 </header>
 <div class="layout">
+<aside class="board-search"><h2>搜尋</h2><label><span>團體或本命</span><input id="search" type="search" placeholder="輸入名字"></label></aside>
 <div>
-<section class="panel"><h2>分享我的本命</h2>
+<section class="panel post-panel"><h2>分享我的本命</h2>
 <form id="post">
 <label>暱稱<input name="name" maxlength="22" placeholder="大家怎麼稱呼你？" required></label>
 <label>喜歡的團體<input name="group" maxlength="40" placeholder="例如：SUPER JUNIOR" required></label>
@@ -77,8 +119,7 @@ article button{color:var(--highlight);background:#233e83}
 </form><p id="feedback" role="status"></p>
 </section>
 </div>
-<section><div class="board-head"><h2 id="room">本命牆</h2><span id="status" role="status">連線中</span></div>
-<label>搜尋團體或本命<input id="search" type="search" placeholder="輸入名字"></label>
+<section><div class="board-head"><div class="board-title"><h2 id="room">本命牆</h2><span id="status" role="status">連線中</span></div></div>
 <div id="feed"><p class="empty">正在讀取本命卡…</p></div>
 </section>
 </div>
@@ -152,9 +193,8 @@ function renderRoomQr() {
   const quietZone = 4;
   const pixel = 4;
   canvas.width = canvas.height = (size + quietZone * 2) * pixel;
+  context.clearRect(0, 0, canvas.width, canvas.height);
   context.fillStyle = '#ffffff';
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.fillStyle = '#111111';
   for (let row = 0; row < size; row++) {
     for (let column = 0; column < size; column++) {
       if (qr.isDark(row, column)) {
