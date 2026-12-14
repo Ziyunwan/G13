@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本命放映室</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#15131f;--card:#211d31;--edge:#3e3555;--ink:#f9f3ff;--soft:#c9bedc;--pink:#ffbfd9;--lime:#d9f99c}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1120px;padding:0 24px 72px;margin:auto}
+header{min-height:300px;display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;border-bottom:1px solid var(--edge);margin-bottom:30px;overflow:hidden}
+header:after{content:"";position:absolute;z-index:-1;width:min(360px,56vw);aspect-ratio:1;right:1%;top:10%;border-radius:100%;background:repeating-radial-gradient(circle at 50% 50%,#57457e 0 2px,#231a38 4px 8px);mask-image:linear-gradient(120deg,#000,transparent 85%)}
+header p{color:var(--soft);margin:12px 0}
+header .label{font:700 .8rem/1.2 ui-monospace,monospace;letter-spacing:.24rem;color:var(--lime)}
+h1{font-size:clamp(2.8rem,9vw,6rem);letter-spacing:-.065em;line-height:1.08;margin:6px 0}
+h2{margin:0 0 16px;line-height:1.2;font-size:1.4rem}
+.layout{display:grid;grid-template-columns:minmax(270px,340px) minmax(0,1fr);gap:24px}
+.panel{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:22px;margin-bottom:16px}
+label{display:grid;gap:4px;font-weight:650;font-size:.92rem;margin:0 0 12px}
+input,textarea,button{font:inherit}
+input,textarea{width:100%;padding:9px 12px;color:var(--ink);background:#161321;border:1px solid #55486e;border-radius:8px}
+textarea{min-height:80px;resize:vertical}
+button{border:1px solid transparent;border-radius:8px;padding:9px 14px;cursor:pointer;background:var(--pink);color:#2f1932;font-weight:750}
+button.secondary{color:var(--ink);background:transparent;border-color:#6c5c88}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.bar input{width:100px;text-transform:uppercase}
+.board-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+#status,#feedback{color:var(--lime);font-size:.88rem}
+#feedback{min-height:1.4em;margin:9px 0 0}
+article{background:var(--card);border:1px solid var(--edge);border-left:4px solid #b69cf4;border-radius:12px;padding:17px 20px;margin-bottom:10px;overflow-wrap:anywhere}
+article h3,article p{margin:0 0 8px}
+article h3{font-size:1.35rem}
+article small,.empty{color:var(--soft)}
+article footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+article button{color:var(--pink);background:#39263f}
+@media(max-width:700px){main{padding-inline:16px}header{min-height:230px}.layout{grid-template-columns:1fr;gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><p class="label">G13 FAN CLUB</p><h1>本命放映室</h1><p>曬出你最愛的團體、本命和入坑推薦。</p></header>
+<div class="layout">
+<div>
+<section class="panel"><h2>分享我的本命</h2>
+<form id="post">
+<label>暱稱<input name="name" maxlength="22" placeholder="大家怎麼稱呼你？" required></label>
+<label>喜歡的團體<input name="group" maxlength="40" placeholder="例如：SUPER JUNIOR" required></label>
+<label>我的本命<input name="bias" maxlength="40" placeholder="成員名字或全團推" required></label>
+<label>入坑推薦<textarea name="pick" maxlength="140" placeholder="推薦一首歌、一場舞台，或分享你喜歡的原因" required></textarea></label>
+<button>發布本命卡</button>
+</form><p id="feedback" role="status"></p>
+</section>
+<section class="panel"><h2>揪朋友一起來</h2>
+<form id="join" class="bar"><label>房間代碼<input id="code" maxlength="6" pattern="[A-Za-z0-9]{6}" required></label><button class="secondary">加入</button></form>
+<div class="bar"><button type="button" class="secondary" id="create">開新房間</button><button type="button" class="secondary" id="share">複製房間連結</button></div>
+</section>
+</div>
+<section><div class="board-head"><h2 id="room">本命牆</h2><span id="status" role="status">連線中</span></div>
+<label>搜尋團體或本命<input id="search" type="search" placeholder="輸入名字"></label>
+<div id="feed"><p class="empty">正在讀取本命卡…</p></div>
+</section>
+</div>
+</main>
+<script type="module">
+const api = 'https://consensus-board-yzu.flutteringparrot6.chatgpt.site/api/fans/';
+const get = id => document.getElementById(id);
+const voter = localStorage.getItem('g13-fan-id') || crypto.randomUUID();
+localStorage.setItem('g13-fan-id', voter);
+let room = 'FAN013';
+let timer;
+let generation = 0;
+let cards = [];
+
+function label(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
+}
+function render() {
+  const query = get('search').value.trim().toLowerCase();
+  const visible = cards.filter(card => (card.group + ' ' + card.bias).toLowerCase().includes(query));
+  const feed = get('feed');
+  feed.replaceChildren();
+  if (!visible.length) {
+    const empty = label('p', query ? '找不到符合的本命卡。' : '這個房間還沒有本命卡。');
+    empty.className = 'empty';
+    feed.append(empty);
+  }
+  for (const card of visible) {
+    const entry = document.createElement('article');
+    const footer = document.createElement('footer');
+    const like = label('button', '♡ 應援 ' + card.count);
+    like.addEventListener('click', async () => {
+      like.disabled = true;
+      await send('votes', {id:card.id,voter}, '已送出應援');
+      like.disabled = false;
+    });
+    footer.append(label('small', '分享者 ' + card.name), like);
+    entry.append(label('small',card.group),label('h3',card.bias),label('p',card.pick),footer);
+    feed.append(entry);
+  }
+}
+async function refresh(current) {
+  try {
+    const response = await fetch(api + room + '/state', {cache:'no-store'});
+    if (!response.ok) throw new Error('讀取失敗');
+    const {ideas} = await response.json();
+    if (current !== generation) return;
+    const next = ideas.map(({title,...idea}) => ({...idea,...JSON.parse(title)}));
+    if (JSON.stringify(next) !== JSON.stringify(cards)) {
+      cards = next;
+      render();
+    }
+    get('status').textContent = '已同步';
+  } catch {
+    if (current === generation) get('status').textContent = '重新連線中';
+  }
+  if (current === generation) timer = setTimeout(() => refresh(current), 1500);
+}
+function enter(value) {
+  const code = value.trim().toUpperCase();
+  if (!/^[A-Z0-9]{6}$/.test(code)) return;
+  clearTimeout(timer);
+  room = code;
+  cards = [];
+  get('code').value = room;
+  get('room').textContent = room === 'FAN013' ? '公開本命牆' : '房間 ' + room;
+  get('status').textContent = '連線中';
+  history.replaceState(null,'','?room=' + room);
+  render();
+  refresh(++generation);
+}
+async function send(action, payload, success) {
+  try {
+    const response = await fetch(api + room + '/' + action,{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)
+    });
+    const data = await response.json();
+    get('feedback').textContent = response.ok ? success : data.error;
+    return response.ok;
+  } catch {
+    get('feedback').textContent = '送出失敗，請再試一次。';
+    return false;
+  }
+}
+get('post').onsubmit = async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button');
+  const data = Object.fromEntries(new FormData(form));
+  button.disabled = true;
+  if (await send('ideas', data, '本命卡已發布')) form.reset();
+  button.disabled = false;
+};
+get('search').oninput = render;
+get('join').onsubmit = event => {event.preventDefault(); enter(get('code').value);};
+get('create').onclick = () => enter(Array.from(crypto.getRandomValues(new Uint8Array(3)), n => n.toString(16).padStart(2,'0')).join(''));
+get('share').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    get('feedback').textContent = '已複製房間連結';
+  } catch {
+    get('feedback').textContent = '請從網址列複製房間連結';
+  }
+};
+const invite = new URLSearchParams(location.search).get('room')?.toUpperCase();
+enter(/^[A-Z0-9]{6}$/.test(invite || '') ? invite : 'FAN013');
+</script>
+</body>
+</html>
