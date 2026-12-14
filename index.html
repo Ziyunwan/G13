@@ -9,8 +9,17 @@
 :root{color-scheme:dark;--paper:#091538;--card:#142958;--edge:#304b89;--ink:#f5f8ff;--soft:#c1d1f3;--royal:#4169e1;--highlight:#a9c6ff}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
 main{max-width:1120px;padding:0 24px 72px;margin:auto}
-header{min-height:300px;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--edge);margin-bottom:30px}
-header p{color:var(--soft);margin:12px 0}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--edge);margin-bottom:30px}
+.invite{margin:0;padding:16px}
+.invite h2{margin:0 0 10px}
+.invite-body{display:flex;gap:12px;align-items:flex-start}
+.invite-actions{min-width:0;flex:1}
+.invite-actions .bar{margin-bottom:8px}
+.invite-actions label{margin-bottom:0}
+.invite-actions form{align-items:end}
+#invite-feedback{color:var(--highlight);font-size:.88rem;margin:0}
+#invite-feedback:empty{display:none}
+header .intro p{color:var(--soft);margin:12px 0}
 header .label{font:700 .8rem/1.2 ui-monospace,monospace;letter-spacing:.24rem;color:var(--highlight)}
 h1{font-size:clamp(2.8rem,9vw,6rem);letter-spacing:-.065em;line-height:1.08;margin:6px 0}
 h2{margin:0 0 16px;line-height:1.2;font-size:1.4rem}
@@ -25,9 +34,9 @@ button.secondary{color:var(--ink);background:transparent;border-color:#6583c2}
 button:disabled{opacity:.6;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--highlight);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
-#room-qr-panel{margin:12px 0 0}
+#room-qr-panel{margin:0;flex:0 0 min(38%, 132px)}
 #room-qr-panel canvas{display:block;max-width:100%;height:auto;border-radius:8px;image-rendering:pixelated}
-#room-qr-panel figcaption{color:var(--soft);font-size:.88rem;margin-top:7px}
+#room-qr-panel figcaption{color:var(--soft);font-size:.8rem;line-height:1.35;margin-top:6px}
 .bar input{width:100px;text-transform:uppercase}
 .board-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
 #status,#feedback{color:var(--highlight);font-size:.88rem}
@@ -38,12 +47,24 @@ article h3{font-size:1.35rem}
 article small,.empty{color:var(--soft)}
 article footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
 article button{color:var(--highlight);background:#233e83}
-@media(max-width:700px){main{padding-inline:16px}header{min-height:230px}.layout{grid-template-columns:1fr;gap:8px}}
+@media(max-width:700px){main{padding-inline:16px}header{grid-template-columns:1fr;gap:14px;padding:10px 0 18px;margin-bottom:18px}.layout{grid-template-columns:1fr;gap:8px}}
+@media(max-width:370px){.invite{padding:12px}.invite-body{gap:8px}.invite-actions button{padding-inline:8px}.invite-actions .bar input{width:86px}}
 </style>
 </head>
 <body>
 <main>
-<header><p class="label">G13 FAN CLUB</p><h1>本命放映室</h1><p>曬出你最愛的團體、本命和入坑推薦。</p></header>
+<header><div class="intro"><p class="label">G13 FAN CLUB</p><h1>本命放映室</h1><p>曬出你最愛的團體、本命和入坑推薦。</p></div>
+<section class="panel invite" aria-labelledby="invite-heading"><h2 id="invite-heading">揪朋友一起來</h2>
+<div class="invite-body"><div class="invite-actions"><form id="join" class="bar"><label>房間代碼<input id="code" maxlength="6" pattern="[A-Za-z0-9]{6}" required></label><button class="secondary">加入</button></form>
+<div class="bar"><button type="button" class="secondary" id="create">開新房間</button><button type="button" class="secondary" id="share">複製房間連結</button></div>
+<p id="invite-feedback" role="status"></p></div>
+<figure id="room-qr-panel" hidden>
+<canvas id="room-qr" role="img" aria-label="目前房間的 QR Code"></canvas>
+<figcaption>用手機相機掃描，直接進入這個房間。</figcaption>
+</figure>
+</div>
+</section>
+</header>
 <div class="layout">
 <div>
 <section class="panel"><h2>分享我的本命</h2>
@@ -54,14 +75,6 @@ article button{color:var(--highlight);background:#233e83}
 <label>入坑推薦<textarea name="pick" maxlength="140" placeholder="推薦一首歌、一場舞台，或分享你喜歡的原因" required></textarea></label>
 <button>發布本命卡</button>
 </form><p id="feedback" role="status"></p>
-</section>
-<section class="panel"><h2>揪朋友一起來</h2>
-<form id="join" class="bar"><label>房間代碼<input id="code" maxlength="6" pattern="[A-Za-z0-9]{6}" required></label><button class="secondary">加入</button></form>
-<div class="bar"><button type="button" class="secondary" id="create">開新房間</button><button type="button" class="secondary" id="share">複製房間連結</button></div>
-<figure id="room-qr-panel" hidden>
-<canvas id="room-qr" role="img" aria-label="目前房間的 QR Code"></canvas>
-<figcaption>用手機相機掃描，直接進入這個房間。</figcaption>
-</figure>
 </section>
 </div>
 <section><div class="board-head"><h2 id="room">本命牆</h2><span id="status" role="status">連線中</span></div>
@@ -158,6 +171,7 @@ function enter(value) {
   if (!/^[A-Z0-9]{6}$/.test(code)) return;
   clearTimeout(timer);
   room = code;
+  get('invite-feedback').textContent = '';
   cards = [];
   get('code').value = room;
   get('room').textContent = room === 'FAN013' ? '公開本命牆' : '房間 ' + room;
@@ -195,9 +209,9 @@ get('create').onclick = () => enter(Array.from(crypto.getRandomValues(new Uint8A
 get('share').onclick = async () => {
   try {
     await navigator.clipboard.writeText(location.href);
-    get('feedback').textContent = '已複製房間連結';
+    get('invite-feedback').textContent = '已複製房間連結';
   } catch {
-    get('feedback').textContent = '請從網址列複製房間連結';
+    get('invite-feedback').textContent = '請從網址列複製房間連結';
   }
 };
 const invite = new URLSearchParams(location.search).get('room')?.toUpperCase();
