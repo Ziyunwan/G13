@@ -19,6 +19,8 @@ header{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:
 .invite-actions form{align-items:end}
 #invite-feedback{color:var(--highlight);font-size:.88rem;margin:0}
 #invite-feedback:empty{display:none}
+header .gas-entry{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:8px;background:var(--royal);color:#fff;font-weight:750;text-decoration:none}
+header .gas-entry:focus-visible{outline:2px solid var(--highlight);outline-offset:2px}
 header .intro p{color:var(--soft);margin:12px 0}
 header .label{font:700 .8rem/1.2 ui-monospace,monospace;letter-spacing:.24rem;color:var(--highlight)}
 h1{font-size:clamp(2.8rem,9vw,6rem);letter-spacing:-.065em;line-height:1.08;margin:6px 0}
@@ -53,7 +55,7 @@ article button{color:var(--highlight);background:#233e83}
 </head>
 <body>
 <main>
-<header><div class="intro"><p class="label">G13 FAN CLUB</p><h1>本命放映室</h1><p>曬出你最愛的團體、本命和入坑推薦。</p></div>
+<header><div class="intro"><p class="label">G13 FAN CLUB</p><h1>本命放映室</h1><p>曬出你最愛的團體、本命和入坑推薦。</p><a class="gas-entry" href="https://script.google.com/macros/s/AKfycbx0l2S0T9lwwTJfbe7X29AiUoihhvqra1uHVG3TLZCJJWlW9-Kj1u4ZyT8PauOUxUCoJw/exec">進入課堂版（GAS）</a></div>
 <section class="panel invite" aria-labelledby="invite-heading"><h2 id="invite-heading">揪朋友一起來</h2>
 <div class="invite-body"><div class="invite-actions"><form id="join" class="bar"><label>房間代碼<input id="code" maxlength="6" pattern="[A-Za-z0-9]{6}" required></label><button class="secondary">加入</button></form>
 <div class="bar"><button type="button" class="secondary" id="create">開新房間</button><button type="button" class="secondary" id="share">複製房間連結</button></div>
